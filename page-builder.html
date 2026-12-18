@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CMS MVP - Page Builder (Tailwind)</title>
+    <title>MiniCMS - Page Builder</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
@@ -11,89 +11,116 @@
 </head>
 <body class="cms-admin" data-page="page-builder">
 
-    <!-- Top Navbar -->
-    <nav class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between shadow-sm">
+    <nav class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between shadow-sm gap-4">
         <div class="flex items-center gap-6">
-            <span class="font-bold text-lg tracking-tight flex items-center">
-                <i class="bi bi-boxes mr-2 text-blue-400"></i>MiniCMS
-            </span>
+            <span class="font-bold text-lg tracking-tight flex items-center"><i class="bi bi-boxes mr-2 text-blue-400"></i>MiniCMS</span>
             <div class="flex items-center gap-4 text-sm">
-                <a class="text-slate-300 hover:text-white transition" href="block-builder.html">
-                    <i class="bi bi-grid-1x2 mr-1"></i>Block Builder
-                </a>
-                <a class="font-semibold text-white border-b-2 border-blue-500 pb-0.5" href="page-builder.html">
-                    <i class="bi bi-file-earmark-richtext mr-1"></i>Page Builder
-                </a>
+                <a class="text-slate-300 hover:text-white transition" href="block-builder.html"><i class="bi bi-grid-1x2 mr-1"></i>Block Builder</a>
+                <a class="font-semibold text-white border-b-2 border-blue-500 pb-0.5" href="page-builder.html"><i class="bi bi-file-earmark-richtext mr-1"></i>Page Builder</a>
+                <a class="text-slate-300 hover:text-white transition" href="router-manager.html"><i class="bi bi-signpost-split mr-1"></i>Router</a>
             </div>
         </div>
-        <div class="flex items-center gap-2">
-            <input type="text" id="page-title-input" class="bg-slate-800 border border-slate-700 text-white text-xs rounded px-2.5 py-1.5 w-48 focus:outline-none focus:border-blue-500" value="My Landing Page" placeholder="Page Title...">
-            <button id="btn-clear-page" class="border border-red-500/70 text-red-400 hover:bg-red-500 hover:text-white text-xs font-medium px-3 py-1.5 rounded transition">
-                <i class="bi bi-trash mr-1"></i>Clear
-            </button>
-            <button id="btn-export-html" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded transition">
-                <i class="bi bi-download mr-1"></i>Export HTML
-            </button>
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+            <select id="page-select" class="bg-slate-800 border border-slate-700 text-white text-xs rounded px-2 py-1.5 max-w-[11rem]"></select>
+            <button id="btn-new-page" class="bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 py-1.5 rounded" title="New page"><i class="bi bi-plus-lg"></i></button>
+            <input type="text" id="page-title-input" class="bg-slate-800 border border-slate-700 text-white text-xs rounded px-2.5 py-1.5 w-44 focus:outline-none focus:border-blue-500" placeholder="Page title...">
+            <button id="btn-delete-page" class="border border-red-500/70 text-red-400 hover:bg-red-500 hover:text-white text-xs px-2.5 py-1.5 rounded" title="Delete this page"><i class="bi bi-trash"></i></button>
+            <button id="btn-import" class="border border-slate-600 hover:bg-slate-800 text-white text-xs px-2.5 py-1.5 rounded" title="Import .json (block, page or site)"><i class="bi bi-upload"></i></button>
+            <button id="btn-export-json" class="border border-slate-600 hover:bg-slate-800 text-white text-xs px-2.5 py-1.5 rounded" title="Export page as .page.json"><i class="bi bi-filetype-json"></i></button>
+            <button id="btn-export-html" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded"><i class="bi bi-download mr-1"></i>Export HTML</button>
         </div>
     </nav>
 
-    <!-- Main Workspace (Vertical Split 50/50) -->
     <main class="cms-workspace pb-layout">
-        
-        <!-- Left Panel: Block Library & Page Stack -->
         <section class="pb-left-panel p-4">
-            
+
+            <div class="mb-4 border border-slate-200 rounded-md bg-slate-50 p-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div id="version-status" class="text-xs text-slate-600"></div>
+                    <div class="flex gap-1.5">
+                        <button id="btn-checkpoint" class="border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded"><i class="bi bi-bookmark-plus mr-1"></i>Checkpoint</button>
+                        <button id="btn-history" class="border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded"><i class="bi bi-clock-history mr-1"></i>History</button>
+                        <button id="btn-publish" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-2.5 py-1 rounded"><i class="bi bi-cloud-upload mr-1"></i>Publish</button>
+                        <button id="btn-ai" class="border border-violet-400 text-violet-600 hover:bg-violet-500 hover:text-white text-xs font-medium px-2.5 py-1 rounded" title="AI page assistant"><i class="bi bi-stars mr-1"></i>AI</button>
+                    </div>
+                </div>
+            </div>
+
+            <details class="mb-4 border border-slate-200 rounded-md">
+                <summary class="px-3 py-2 text-xs font-bold text-slate-600 cursor-pointer">Page settings &amp; SEO</summary>
+                <div class="p-3 border-t border-slate-200 grid gap-2.5">
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Meta title</label><input id="seo-title" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs"></div>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Meta description</label><textarea id="seo-desc" rows="2" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs"></textarea></div>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Social preview image URL</label><input id="seo-og" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs"></div>
+                </div>
+            </details>
+
             <div class="mb-5">
-                <h6 class="font-bold uppercase text-slate-400 text-xs tracking-wider mb-2.5">
-                    <i class="bi bi-collection mr-1"></i>1. Add Block from Library
-                </h6>
+                <h6 class="font-bold text-slate-500 text-xs mb-2.5"><i class="bi bi-collection mr-1"></i>1. Add a block from the library</h6>
                 <div id="pb-available-blocks" class="flex flex-wrap gap-2"></div>
             </div>
 
             <hr class="border-slate-200 mb-5">
 
             <div class="flex-1">
-                <div class="flex justify-content-between items-center mb-2">
-                    <h6 class="font-bold uppercase text-slate-400 text-xs tracking-wider">
-                        <i class="bi bi-layers mr-1"></i>2. Page Stack (Drag or use arrows to reorder)
-                    </h6>
+                <div class="flex justify-between items-center mb-2">
+                    <h6 class="font-bold text-slate-500 text-xs"><i class="bi bi-layers mr-1"></i>2. Page stack (drag the grip or use the arrows)</h6>
+                    <button id="btn-clear-page" class="text-xs text-red-500 hover:underline">Remove all</button>
                 </div>
                 <div id="pb-page-stack" class="mt-2"></div>
             </div>
-
         </section>
 
-        <!-- Right Panel: Live Full-Page Preview -->
         <section class="pb-right-panel">
             <div class="bg-white border-b border-slate-200 px-4 py-1.5 flex justify-between items-center">
-                <span class="text-xs uppercase font-bold text-slate-500 tracking-wider">Live Full-Page Preview</span>
+                <span class="text-xs font-bold text-slate-500">Live full-page preview</span>
                 <span class="bg-sky-100 text-sky-700 text-xs font-semibold px-2 py-0.5 rounded">Tailwind CSS</span>
+            </div>
+            <div id="preview-banner" class="hidden bg-amber-100 text-amber-900 text-xs px-4 py-1.5 flex items-center justify-between">
+                <span id="preview-banner-text"></span>
+                <button id="btn-exit-preview" class="font-semibold underline">Back to draft</button>
             </div>
             <div id="pb-live-preview" class="pb-live-frame"></div>
         </section>
-
     </main>
 
-    <!-- Instance Content Editor Modal -->
+    <!-- Instance editor -->
     <div id="instanceEditorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
         <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50"></div>
         <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[85vh] flex flex-col z-10">
             <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                <h5 class="font-bold text-slate-800">Edit Block Content on This Page</h5>
+                <h5 class="font-bold text-slate-800">Edit content on this page</h5>
                 <button id="btn-close-modal" type="button" class="text-slate-400 hover:text-slate-600"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="p-5 overflow-y-auto flex-1">
-                <p class="text-xs text-slate-500 mb-4">Update text or image URLs below. The master template in your library remains unchanged.</p>
+                <p class="text-xs text-slate-500 mb-4">Changes apply to this page only. The master block in your library stays the same.</p>
                 <div id="instance-fields-container" class="flex flex-col gap-3"></div>
+                <details class="mt-4"><summary class="text-xs font-bold text-slate-600 cursor-pointer">Custom CSS for this block on this page</summary>
+                    <textarea id="inst-custom-css" rows="4" class="mt-2 w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs font-mono" placeholder=".my-class { color: tomato; }"></textarea></details>
             </div>
             <div class="px-5 py-3 border-t border-slate-200 flex justify-end gap-2 bg-slate-50 rounded-b-lg">
                 <button id="btn-cancel-modal" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-300 rounded hover:bg-slate-50">Cancel</button>
-                <button type="button" id="btn-save-instance" class="px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded hover:bg-blue-500">Apply Changes</button>
+                <button type="button" id="btn-save-instance" class="px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded hover:bg-blue-500">Apply changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Version history drawer -->
+    <div id="historyDrawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+        <div id="historyBackdrop" class="absolute inset-0 bg-slate-900/50"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-[26rem] bg-white shadow-xl flex flex-col h-full">
+                <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <h5 class="font-bold text-slate-800">Version history</h5>
+                    <button id="btn-close-history" type="button" class="text-slate-400 hover:text-slate-600"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <div class="p-4 flex-1 overflow-y-auto"><div id="history-list" class="divide-y divide-slate-200 border border-slate-200 rounded-md"></div></div>
             </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
     <script src="app.js"></script>
+    <script src="page-builder.js"></script>
 </body>
 </html>

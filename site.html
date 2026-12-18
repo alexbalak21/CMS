@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniCMS site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style id="site-styles"></style>
+</head>
+<body>
+    <div id="site-root"></div>
+    <script src="app.js"></script>
+    <script>
+    /* Phase 1 stand-in for the server router: site.html?path=/category1/product1
+       Serves the PUBLISHED version only, follows redirects, and 404s unknown or inactive routes.
+       Block JavaScript is deliberately not run here; it ships only in exported HTML. */
+    (function () {
+        const root = document.getElementById('site-root');
+        let path = new URLSearchParams(location.search).get('path') || '/';
+        let res = Router.resolve(path);
+        for (let hops = 0; (res.status === 301 || res.status === 302) && hops < 5; hops++) {
+            if (!res.location.startsWith('/')) { location.replace(res.location); return; }
+            path = res.location;
+            res = Router.resolve(path);
+        }
+        if (res.status !== 200) {
+            document.title = 'Not found';
+            root.innerHTML = '<div class="min-h-screen flex items-center justify-center text-center p-6"><div><h1 class="text-5xl font-bold text-slate-800 mb-2">404</h1><p class="text-slate-500">Nothing is published at <code>' + esc(path) + '</code>.</p></div></div>';
+            return;
+        }
+        try { history.replaceState(null, '', 'site.html?path=' + encodeURIComponent(path)); } catch (e) { /* file:// pages cannot rewrite their URL */ }
+        const { page, version } = res;
+        const r = Core.renderPage(version.blocks, new Map(Store.getBlocks().map((b) => [b.id, b])), true);
+        document.title = version.seo.metaTitle || page.title;
+        if (version.seo.metaDescription) {
+            const m = document.createElement('meta'); m.name = 'description'; m.content = version.seo.metaDescription; document.head.appendChild(m);
+        }
+        document.getElementById('site-styles').textContent = r.css;
+        root.innerHTML = r.html;
+        root.querySelectorAll('a[href^="/"]').forEach((a) => { a.href = 'site.html?path=' + encodeURIComponent(a.getAttribute('href')); });
+    })();
+    </script>
+</body>
+</html>

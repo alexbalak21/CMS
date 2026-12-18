@@ -152,3 +152,14 @@ body.cms-admin {
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     overflow-y: auto;
 }
+
+/* =========================================
+   3. PHASE 1 ADDITIONS
+   ========================================= */
+.page-stack-item .grip { cursor: grab; }
+.cms-workspace.rm-main { display: block; overflow: auto; }
+code { font-size: 0.85em; background: #e2e8f0; padding: 0 0.25rem; border-radius: 3px; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
