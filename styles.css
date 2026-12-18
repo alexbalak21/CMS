@@ -1,0 +1,151 @@
+/* Global Admin Interface Styles */
+body.cms-admin {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: #f1f3f5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cms-workspace {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+}
+
+/* =========================================
+   1. BLOCK BUILDER (Horizontal Split)
+   ========================================= */
+.bb-layout {
+    flex-direction: column;
+}
+
+.bb-preview-pane {
+    height: 50%;
+    background-color: #e9ecef;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 2px solid #ced4da;
+}
+
+.preview-viewport-wrapper {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.preview-canvas {
+    background: #ffffff;
+    width: 100%;
+    min-height: 100%;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+    transition: width 0.3s ease;
+    border-radius: 4px;
+    overflow-x: hidden;
+}
+
+.preview-canvas.view-desktop { width: 100%; }
+.preview-canvas.view-tablet  { width: 768px; max-width: 100%; }
+.preview-canvas.view-mobile  { width: 375px; max-width: 100%; }
+
+.bb-editor-pane {
+    height: 50%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.bb-editor-content {
+    flex: 1;
+    overflow: hidden;
+}
+
+.visual-dropzone {
+    min-height: 220px;
+    border: 2px dashed #adb5bd;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.visual-dropzone.drag-over {
+    border-color: #0d6efd;
+    background-color: #e7f1ff;
+}
+
+.cms-editable-el {
+    position: relative;
+    outline: 1px dashed transparent;
+    transition: outline 0.15s;
+    cursor: pointer;
+}
+
+.cms-editable-el:hover {
+    outline: 1px dashed #6c757d;
+}
+
+.cms-editable-el.selected-el {
+    outline: 2px solid #0d6efd !important;
+}
+
+.code-textarea {
+    font-family: "Fira Code", "Courier New", monospace;
+    font-size: 0.85rem;
+    background-color: #212529;
+    color: #f8f9fa;
+    resize: none;
+    height: 100%;
+}
+
+/* =========================================
+   2. PAGE BUILDER (Vertical Split 50/50)
+   ========================================= */
+.pb-layout {
+    flex-direction: row;
+}
+
+.pb-left-panel {
+    width: 45%;
+    min-width: 380px;
+    background: #ffffff;
+    border-right: 2px solid #ced4da;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.pb-right-panel {
+    width: 55%;
+    background: #e9ecef;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-stack-item {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: grab;
+}
+
+.page-stack-item:active {
+    cursor: grabbing;
+}
+
+.pb-live-frame {
+    flex: 1;
+    background: #ffffff;
+    margin: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
