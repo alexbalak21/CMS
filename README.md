@@ -6,7 +6,7 @@ Built with **HTML5**, **CSS3**, **Vanilla JavaScript**, and **Bootstrap 5.3** (v
 
 ---
 
-## ✨ Features
+## Features
 
 ### 1. Block Builder (`block-builder.html`)
 Create, customize, and save reusable content sections to a local library:
