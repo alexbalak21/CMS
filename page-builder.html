@@ -3,48 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CMS MVP - Page Builder</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>CMS MVP - Page Builder (Tailwind)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style id="page-dynamic-styles"></style>
 </head>
 <body class="cms-admin" data-page="page-builder">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 py-2">
-        <span class="navbar-brand fw-bold"><i class="bi bi-boxes me-2 text-primary"></i>MiniCMS</span>
-        <div class="navbar-nav me-auto">
-            <a class="nav-link" href="block-builder.html"><i class="bi bi-grid-1x2 me-1"></i>Block Builder</a>
-            <a class="nav-link active fw-semibold" href="page-builder.html"><i class="bi bi-file-earmark-richtext me-1"></i>Page Builder</a>
+    <!-- Top Navbar -->
+    <nav class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-6">
+            <span class="font-bold text-lg tracking-tight flex items-center">
+                <i class="bi bi-boxes mr-2 text-blue-400"></i>MiniCMS
+            </span>
+            <div class="flex items-center gap-4 text-sm">
+                <a class="text-slate-300 hover:text-white transition" href="block-builder.html">
+                    <i class="bi bi-grid-1x2 mr-1"></i>Block Builder
+                </a>
+                <a class="font-semibold text-white border-b-2 border-blue-500 pb-0.5" href="page-builder.html">
+                    <i class="bi bi-file-earmark-richtext mr-1"></i>Page Builder
+                </a>
+            </div>
         </div>
-        <div class="d-flex align-items-center gap-2">
-            <input type="text" id="page-title-input" class="form-control form-control-sm" value="My Landing Page" placeholder="Page Title..." style="width: 200px;">
-            <button id="btn-clear-page" class="btn btn-outline-danger btn-sm">
-                <i class="bi bi-trash me-1"></i>Clear
+        <div class="flex items-center gap-2">
+            <input type="text" id="page-title-input" class="bg-slate-800 border border-slate-700 text-white text-xs rounded px-2.5 py-1.5 w-48 focus:outline-none focus:border-blue-500" value="My Landing Page" placeholder="Page Title...">
+            <button id="btn-clear-page" class="border border-red-500/70 text-red-400 hover:bg-red-500 hover:text-white text-xs font-medium px-3 py-1.5 rounded transition">
+                <i class="bi bi-trash mr-1"></i>Clear
             </button>
-            <button id="btn-export-html" class="btn btn-success btn-sm fw-semibold">
-                <i class="bi bi-download me-1"></i>Export HTML
+            <button id="btn-export-html" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded transition">
+                <i class="bi bi-download mr-1"></i>Export HTML
             </button>
         </div>
     </nav>
 
+    <!-- Main Workspace (Vertical Split 50/50) -->
     <main class="cms-workspace pb-layout">
         
-        <section class="pb-left-panel p-3">
+        <!-- Left Panel: Block Library & Page Stack -->
+        <section class="pb-left-panel p-4">
             
-            <div class="mb-4">
-                <h6 class="fw-bold text-uppercase text-muted small mb-2">
-                    <i class="bi bi-collection me-1"></i>1. Add Block from Library
+            <div class="mb-5">
+                <h6 class="font-bold uppercase text-slate-400 text-xs tracking-wider mb-2.5">
+                    <i class="bi bi-collection mr-1"></i>1. Add Block from Library
                 </h6>
-                <div id="pb-available-blocks" class="d-flex flex-wrap gap-2"></div>
+                <div id="pb-available-blocks" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <hr>
+            <hr class="border-slate-200 mb-5">
 
-            <div class="flex-grow-1">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="fw-bold text-uppercase text-muted small mb-0">
-                        <i class="bi bi-layers me-1"></i>2. Page Stack (Drag or use arrows to reorder)
+            <div class="flex-1">
+                <div class="flex justify-content-between items-center mb-2">
+                    <h6 class="font-bold uppercase text-slate-400 text-xs tracking-wider">
+                        <i class="bi bi-layers mr-1"></i>2. Page Stack (Drag or use arrows to reorder)
                     </h6>
                 </div>
                 <div id="pb-page-stack" class="mt-2"></div>
@@ -52,37 +63,37 @@
 
         </section>
 
+        <!-- Right Panel: Live Full-Page Preview -->
         <section class="pb-right-panel">
-            <div class="bg-white border-bottom px-3 py-1 d-flex justify-content-between align-items-center">
-                <small class="text-uppercase fw-bold text-muted">Live Full-Page Preview</small>
-                <span class="badge bg-secondary">Bootstrap 5.3</span>
+            <div class="bg-white border-b border-slate-200 px-4 py-1.5 flex justify-between items-center">
+                <span class="text-xs uppercase font-bold text-slate-500 tracking-wider">Live Full-Page Preview</span>
+                <span class="bg-sky-100 text-sky-700 text-xs font-semibold px-2 py-0.5 rounded">Tailwind CSS</span>
             </div>
             <div id="pb-live-preview" class="pb-live-frame"></div>
         </section>
 
     </main>
 
-    <div class="modal fade" id="instanceEditorModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Block Content on This Page</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="small text-muted">Update text or image URLs below. The master template in your library remains unchanged.</p>
-                    <div id="instance-fields-container" class="d-grid gap-3"></div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" id="btn-save-instance" class="btn btn-primary">Apply Changes</button>
-                </div>
+    <!-- Instance Content Editor Modal -->
+    <div id="instanceEditorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50"></div>
+        <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[85vh] flex flex-col z-10">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+                <h5 class="font-bold text-slate-800">Edit Block Content on This Page</h5>
+                <button id="btn-close-modal" type="button" class="text-slate-400 hover:text-slate-600"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1">
+                <p class="text-xs text-slate-500 mb-4">Update text or image URLs below. The master template in your library remains unchanged.</p>
+                <div id="instance-fields-container" class="flex flex-col gap-3"></div>
+            </div>
+            <div class="px-5 py-3 border-t border-slate-200 flex justify-end gap-2 bg-slate-50 rounded-b-lg">
+                <button id="btn-cancel-modal" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-300 rounded hover:bg-slate-50">Cancel</button>
+                <button type="button" id="btn-save-instance" class="px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded hover:bg-blue-500">Apply Changes</button>
             </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

@@ -1,25 +1,25 @@
 /**
- * MiniCMS MVP - Core Logic (Block Builder & Page Builder)
+ * MiniCMS MVP - Core Logic (Tailwind CSS Edition)
  * Uses localStorage to persist blocks and page state between views.
  */
 
 const STORAGE_KEYS = {
-    BLOCKS: 'minicms_blocks_library',
-    PAGE: 'minicms_current_page'
+    BLOCKS: 'minicms_tailwind_blocks_library',
+    PAGE: 'minicms_tailwind_current_page'
 };
 
 // ============================================================================
-// 1. PREBUILT STARTER BLOCKS
+// 1. PREBUILT STARTER BLOCKS (Tailwind CSS)
 // ============================================================================
 const STARTER_BLOCKS = [
     {
         id: 'starter-hero',
         name: 'Hero Banner',
-        html: `<section class="py-5 text-center bg-primary text-white">
-  <div class="container py-4">
-    <h1 class="display-4 fw-bold">Welcome to Our Website</h1>
-    <p class="lead mb-4">Build modern, responsive pages without writing a single line of code using our intuitive CMS.</p>
-    <a href="#" class="btn btn-light btn-lg px-4 fw-semibold">Get Started</a>
+        html: `<section class="py-16 px-6 text-center bg-blue-600 text-white">
+  <div class="max-w-4xl mx-auto py-6">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Welcome to Our Website</h1>
+    <p class="text-lg md:text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Build modern, responsive pages without writing a single line of code using our intuitive Tailwind CMS.</p>
+    <a href="#" class="inline-block bg-white text-blue-600 font-semibold px-6 py-3 rounded-lg shadow hover:bg-blue-50 transition">Get Started</a>
   </div>
 </section>`,
         css: ''
@@ -27,35 +27,29 @@ const STARTER_BLOCKS = [
     {
         id: 'starter-features',
         name: '3-Column Feature Cards',
-        html: `<section class="py-5 bg-white">
-  <div class="container">
-    <h2 class="text-center fw-bold mb-5">Our Key Features</h2>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm border-0">
-          <img src="https://placehold.co/600x400?text=Feature+1" class="card-img-top" alt="Feature 1">
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Fast & Simple</h5>
-            <p class="card-text text-muted">Assemble reusable sections in clicks and publish right away.</p>
-          </div>
+        html: `<section class="py-16 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-center text-slate-900 mb-12">Our Key Features</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100">
+        <img src="https://placehold.co/600x400?text=Feature+1" class="w-full h-48 object-cover" alt="Feature 1">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Fast & Simple</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Assemble reusable sections in clicks and publish right away.</p>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm border-0">
-          <img src="https://placehold.co/600x400?text=Feature+2" class="card-img-top" alt="Feature 2">
-          <div class="card-body">
-            <h5 class="card-title fw-bold">100% Responsive</h5>
-            <p class="card-text text-muted">Pages automatically adapt across mobile, tablet, and desktop screens.</p>
-          </div>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100">
+        <img src="https://placehold.co/600x400?text=Feature+2" class="w-full h-48 object-cover" alt="Feature 2">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-800 mb-2">100% Responsive</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Pages automatically adapt across mobile, tablet, and desktop screens.</p>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="card h-100 shadow-sm border-0">
-          <img src="https://placehold.co/600x400?text=Feature+3" class="card-img-top" alt="Feature 3">
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Clean Export</h5>
-            <p class="card-text text-muted">Download standalone HTML5 files powered by Bootstrap 5.</p>
-          </div>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100">
+        <img src="https://placehold.co/600x400?text=Feature+3" class="w-full h-48 object-cover" alt="Feature 3">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Clean Export</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Download standalone HTML5 files powered by Tailwind CSS.</p>
         </div>
       </div>
     </div>
@@ -66,13 +60,13 @@ const STARTER_BLOCKS = [
     {
         id: 'starter-cta',
         name: 'Call-to-Action Section',
-        html: `<section class="py-5 bg-dark text-white">
-  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
-    <div class="mb-3 mb-md-0">
-      <h3 class="fw-bold mb-1">Ready to launch your project?</h3>
-      <p class="mb-0 text-white-50">Contact our team today for a personalized walkthrough.</p>
+        html: `<section class="py-12 px-6 bg-slate-900 text-white">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <h3 class="text-2xl font-bold mb-1">Ready to launch your project?</h3>
+      <p class="text-slate-400">Contact our team today for a personalized walkthrough.</p>
     </div>
-    <a href="#" class="btn btn-warning btn-lg fw-bold">Contact Us</a>
+    <a href="#" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-6 py-3 rounded-lg transition whitespace-nowrap">Contact Us</a>
   </div>
 </section>`,
         css: ''
@@ -139,14 +133,41 @@ function initBlockBuilder() {
     const nameInput = document.getElementById('block-name-input');
     const inspector = document.getElementById('inspector-panel');
 
+    // Tailwind Element Templates
     const COMPONENT_TEMPLATES = {
-        section: `<section class="py-4"><div class="container"><div class="row g-3"><div class="col-md-6"><p>Left column content</p></div><div class="col-md-6"><p>Right column content</p></div></div></div></section>`,
-        heading: `<h2 class="fw-bold my-2">New Heading</h2>`,
-        paragraph: `<p class="text-muted my-2">Click this paragraph to edit its text and alignment.</p>`,
-        image: `<img src="https://placehold.co/800x400?text=Sample+Image" class="img-fluid rounded my-2" alt="Sample Image">`,
-        button: `<a href="#" class="btn btn-primary my-2">Click Here</a>`,
-        card: `<div class="card my-2" style="max-width: 22rem;"><img src="https://placehold.co/400x250?text=Card+Image" class="card-img-top" alt="Card"><div class="card-body"><h5 class="card-title">Card Title</h5><p class="card-text">Short card description text.</p><a href="#" class="btn btn-outline-primary btn-sm">Learn More</a></div></div>`
+        section: `<section class="py-8 px-6"><div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6"><div class="p-4 border border-dashed border-slate-300 rounded"><p class="text-slate-700">Left column content</p></div><div class="p-4 border border-dashed border-slate-300 rounded"><p class="text-slate-700">Right column content</p></div></div></section>`,
+        heading: `<h2 class="text-2xl font-bold text-slate-900 my-2">New Heading</h2>`,
+        paragraph: `<p class="text-slate-600 my-2">Click this paragraph to edit its text and Tailwind styles.</p>`,
+        image: `<img src="https://placehold.co/800x400?text=Sample+Image" class="w-full h-auto rounded-lg my-2" alt="Sample Image">`,
+        button: `<a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-md my-2 transition">Click Here</a>`,
+        card: `<div class="max-w-sm bg-white border border-slate-200 rounded-lg shadow my-2 overflow-hidden"><img src="https://placehold.co/400x250?text=Card+Image" class="w-full h-44 object-cover" alt="Card"><div class="p-5"><h5 class="text-lg font-bold text-slate-900 mb-2">Card Title</h5><p class="text-sm text-slate-600 mb-4">Short card description text.</p><a href="#" class="inline-block text-xs font-semibold text-blue-600 border border-blue-600 px-3 py-1.5 rounded hover:bg-blue-50">Learn More</a></div></div>`
     };
+
+    // Tab Switching (Visual vs Code)
+    const tabVisual = document.getElementById('tab-btn-visual');
+    const tabCode = document.getElementById('tab-btn-code');
+    const paneVisual = document.getElementById('visual-pane');
+    const paneCode = document.getElementById('code-pane');
+
+    tabVisual.addEventListener('click', () => {
+        paneVisual.classList.remove('hidden');
+        paneCode.classList.add('hidden');
+        tabVisual.className = 'px-3 py-1.5 text-xs font-semibold rounded-t border border-b-0 border-slate-200 bg-white text-blue-600';
+        tabCode.className = 'px-3 py-1.5 text-xs font-semibold rounded-t border border-transparent text-slate-500 hover:text-slate-700';
+    });
+
+    tabCode.addEventListener('click', () => {
+        paneCode.classList.remove('hidden');
+        paneVisual.classList.add('hidden');
+        tabCode.className = 'px-3 py-1.5 text-xs font-semibold rounded-t border border-b-0 border-slate-200 bg-white text-blue-600';
+        tabVisual.className = 'px-3 py-1.5 text-xs font-semibold rounded-t border border-transparent text-slate-500 hover:text-slate-700';
+    });
+
+    // Slide-over Drawer Controls
+    const drawer = document.getElementById('libraryDrawer');
+    document.getElementById('btn-open-library').addEventListener('click', () => drawer.classList.remove('hidden'));
+    document.getElementById('btn-close-library').addEventListener('click', () => drawer.classList.add('hidden'));
+    document.getElementById('libraryBackdrop').addEventListener('click', () => drawer.classList.add('hidden'));
 
     function syncFromCode() {
         const html = codeHtml.value;
@@ -173,7 +194,7 @@ function initBlockBuilder() {
     }
 
     function attachVisualListeners() {
-        const elements = visualCanvas.querySelectorAll('section, div.container, div.row, div[class*="col"], h1, h2, h3, h4, p, a, button, img, div.card');
+        const elements = visualCanvas.querySelectorAll('section, div, h1, h2, h3, h4, h5, p, a, button, img');
         elements.forEach(el => {
             el.classList.add('cms-editable-el');
             el.addEventListener('click', (e) => {
@@ -192,67 +213,67 @@ function initBlockBuilder() {
         const isLink = el.tagName === 'A';
 
         let html = `
-            <div class="mb-2">
-                <span class="badge bg-primary mb-2">Tag: &lt;${el.tagName.toLowerCase()}&gt;</span>
+            <div class="mb-2.5">
+                <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded">Tag: &lt;${el.tagName.toLowerCase()}&gt;</span>
             </div>
         `;
 
         if (isImg) {
             html += `
-                <div class="mb-2">
-                    <label class="form-label small fw-bold">Image URL</label>
-                    <input type="text" id="prop-src" class="form-control form-control-sm" value="${el.getAttribute('src') || ''}">
+                <div class="mb-2.5">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Image URL</label>
+                    <input type="text" id="prop-src" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" value="${el.getAttribute('src') || ''}">
                 </div>
             `;
         } else {
             html += `
-                <div class="mb-2">
-                    <label class="form-label small fw-bold">Text Content</label>
-                    <textarea id="prop-text" class="form-control form-control-sm" rows="2">${el.innerText}</textarea>
+                <div class="mb-2.5">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Text Content</label>
+                    <textarea id="prop-text" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" rows="2">${el.innerText}</textarea>
                 </div>
             `;
         }
 
         if (isLink) {
             html += `
-                <div class="mb-2">
-                    <label class="form-label small fw-bold">Link URL (href)</label>
-                    <input type="text" id="prop-href" class="form-control form-control-sm" value="${el.getAttribute('href') || '#'}">
+                <div class="mb-2.5">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Link URL (href)</label>
+                    <input type="text" id="prop-href" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" value="${el.getAttribute('href') || '#'}">
                 </div>
             `;
         }
 
         html += `
-            <div class="mb-2">
-                <label class="form-label small fw-bold">Text Alignment</label>
-                <select id="prop-align" class="form-select form-select-sm">
+            <div class="mb-2.5">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Text Alignment</label>
+                <select id="prop-align" class="w-full border border-slate-300 rounded px-2 py-1 text-xs bg-white">
                     <option value="">Default</option>
-                    <option value="text-start">Left</option>
-                    <option value="text-center">Center</option>
-                    <option value="text-end">Right</option>
+                    <option value="text-left">Left (text-left)</option>
+                    <option value="text-center">Center (text-center)</option>
+                    <option value="text-right">Right (text-right)</option>
                 </select>
             </div>
-            <div class="mb-2">
-                <label class="form-label small fw-bold">Background Color</label>
-                <select id="prop-bg" class="form-select form-select-sm">
+            <div class="mb-2.5">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Background Color</label>
+                <select id="prop-bg" class="w-full border border-slate-300 rounded px-2 py-1 text-xs bg-white">
                     <option value="">Transparent</option>
-                    <option value="bg-light text-dark">Light Gray</option>
-                    <option value="bg-dark text-white">Dark</option>
-                    <option value="bg-primary text-white">Primary Blue</option>
-                    <option value="bg-success text-white">Success Green</option>
+                    <option value="bg-slate-100 text-slate-900">Light Gray (bg-slate-100)</option>
+                    <option value="bg-slate-900 text-white">Dark (bg-slate-900)</option>
+                    <option value="bg-blue-600 text-white">Blue (bg-blue-600)</option>
+                    <option value="bg-emerald-600 text-white">Emerald (bg-emerald-600)</option>
                 </select>
             </div>
             <div class="mb-3">
-                <label class="form-label small fw-bold">Padding</label>
-                <select id="prop-pad" class="form-select form-select-sm">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Padding</label>
+                <select id="prop-pad" class="w-full border border-slate-300 rounded px-2 py-1 text-xs bg-white">
                     <option value="">None</option>
-                    <option value="p-2">Small (p-2)</option>
-                    <option value="p-4">Medium (p-4)</option>
-                    <option value="py-5">Large Vertical (py-5)</option>
+                    <option value="p-4">Small (p-4)</option>
+                    <option value="p-8">Medium (p-8)</option>
+                    <option value="py-16">Large Vertical (py-16)</option>
                 </select>
             </div>
-            <button id="btn-del-el" class="btn btn-outline-danger btn-sm w-100">
-                <i class="bi bi-trash me-1"></i>Remove Element
+            <button id="btn-del-el" class="w-full border border-red-300 text-red-600 hover:bg-red-50 text-xs font-semibold py-1.5 rounded transition">
+                <i class="bi bi-trash mr-1"></i>Remove Element
             </button>
         `;
 
@@ -278,26 +299,26 @@ function initBlockBuilder() {
         }
 
         document.getElementById('prop-align').addEventListener('change', (e) => {
-            el.classList.remove('text-start', 'text-center', 'text-end');
+            el.classList.remove('text-left', 'text-center', 'text-right');
             if (e.target.value) el.classList.add(e.target.value);
             syncFromVisual();
         });
 
         document.getElementById('prop-bg').addEventListener('change', (e) => {
-            el.classList.remove('bg-light', 'bg-dark', 'bg-primary', 'bg-success', 'text-dark', 'text-white');
+            el.classList.remove('bg-slate-100', 'bg-slate-900', 'bg-blue-600', 'bg-emerald-600', 'text-slate-900', 'text-white');
             if (e.target.value) el.classList.add(...e.target.value.split(' '));
             syncFromVisual();
         });
 
         document.getElementById('prop-pad').addEventListener('change', (e) => {
-            el.classList.remove('p-2', 'p-4', 'py-5');
+            el.classList.remove('p-4', 'p-8', 'py-16');
             if (e.target.value) el.classList.add(e.target.value);
             syncFromVisual();
         });
 
         document.getElementById('btn-del-el').addEventListener('click', () => {
             el.remove();
-            inspector.innerHTML = '<p class="text-muted small">Element removed.</p>';
+            inspector.innerHTML = '<p class="text-slate-400 text-xs">Element removed.</p>';
             syncFromVisual();
         });
     }
@@ -331,10 +352,14 @@ function initBlockBuilder() {
     codeHtml.addEventListener('input', syncFromCode);
     codeCss.addEventListener('input', syncFromCode);
 
-    document.querySelectorAll('[data-view]').forEach(btn => {
+    document.querySelectorAll('.view-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            document.querySelectorAll('.view-btn').forEach(b => {
+                b.classList.remove('bg-slate-800', 'text-white');
+                b.classList.add('bg-white', 'text-slate-600');
+            });
+            btn.classList.remove('bg-white', 'text-slate-600');
+            btn.classList.add('bg-slate-800', 'text-white');
             previewEl.className = `preview-canvas view-${btn.dataset.view}`;
         });
     });
@@ -344,14 +369,14 @@ function initBlockBuilder() {
         document.getElementById('lib-count').textContent = blocks.length;
         const list = document.getElementById('library-list');
         list.innerHTML = blocks.map(b => `
-            <div class="list-group-item d-flex justify-content-between align-items-center">
+            <div class="p-3 flex justify-between items-center hover:bg-slate-50">
                 <div>
-                    <div class="fw-bold">${b.name}</div>
-                    <small class="text-muted">ID: ${b.id}</small>
+                    <div class="font-semibold text-sm text-slate-800">${b.name}</div>
+                    <small class="text-xs text-slate-400">ID: ${b.id}</small>
                 </div>
-                <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-primary btn-load-block" data-id="${b.id}">Load</button>
-                    <button class="btn btn-outline-danger btn-del-block" data-id="${b.id}"><i class="bi bi-trash"></i></button>
+                <div class="flex gap-1.5">
+                    <button class="border border-blue-500 text-blue-600 hover:bg-blue-50 text-xs px-2.5 py-1 rounded btn-load-block" data-id="${b.id}">Load</button>
+                    <button class="border border-red-300 text-red-600 hover:bg-red-50 text-xs px-2 py-1 rounded btn-del-block" data-id="${b.id}"><i class="bi bi-trash"></i></button>
                 </div>
             </div>
         `).join('');
@@ -365,7 +390,7 @@ function initBlockBuilder() {
                     codeHtml.value = block.html;
                     codeCss.value = block.css || '';
                     syncFromCode();
-                    bootstrap.Offcanvas.getInstance(document.getElementById('libraryDrawer')).hide();
+                    drawer.classList.add('hidden');
                 }
             });
         });
@@ -397,9 +422,9 @@ function initBlockBuilder() {
     document.getElementById('btn-new-block').addEventListener('click', () => {
         currentBlockId = null;
         nameInput.value = '';
-        codeHtml.value = `<section class="py-5">
-  <div class="container">
-    <h2>New Block</h2>
+        codeHtml.value = `<section class="py-12 px-6">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-2xl font-bold">New Block</h2>
   </div>
 </section>`;
         codeCss.value = '';
@@ -425,13 +450,22 @@ function initPageBuilder() {
     const stackContainer = document.getElementById('pb-page-stack');
     const livePreview = document.getElementById('pb-live-preview');
     const pageStyles = document.getElementById('page-dynamic-styles');
+    const modal = document.getElementById('instanceEditorModal');
     let editingInstanceIndex = null;
+
+    function closeModal() {
+        modal.classList.add('hidden');
+    }
+
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
 
     function renderAvailableBlocks() {
         const blocks = Store.getBlocks();
         availableContainer.innerHTML = blocks.map(b => `
-            <button class="btn btn-outline-primary btn-sm btn-add-to-page" data-id="${b.id}">
-                <i class="bi bi-plus-circle me-1"></i>${b.name}
+            <button class="border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white text-xs font-medium px-3 py-1.5 rounded transition btn-add-to-page" data-id="${b.id}">
+                <i class="bi bi-plus-circle mr-1"></i>${b.name}
             </button>
         `).join('');
 
@@ -457,23 +491,23 @@ function initPageBuilder() {
         const instances = Store.getPageInstances();
 
         if (instances.length === 0) {
-            stackContainer.innerHTML = `<div class="alert alert-light border text-center text-muted small">Your page is empty. Click any block above to add it.</div>`;
-            livePreview.innerHTML = `<div class="d-flex h-100 align-items-center justify-content-center text-muted">Empty Page Preview</div>`;
+            stackContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded p-4 text-center text-slate-400 text-xs">Your page is empty. Click any block above to add it.</div>`;
+            livePreview.innerHTML = `<div class="flex h-full items-center justify-center text-slate-400 text-sm">Empty Page Preview</div>`;
             pageStyles.textContent = '';
             return;
         }
 
         stackContainer.innerHTML = instances.map((inst, idx) => `
             <div class="page-stack-item" data-index="${idx}">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-grip-vertical text-muted"></i>
-                    <span class="fw-semibold">${inst.name}</span>
+                <div class="flex items-center gap-2">
+                    <i class="bi bi-grip-vertical text-slate-400"></i>
+                    <span class="font-semibold text-sm text-slate-800">${inst.name}</span>
                 </div>
-                <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary btn-move-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up"><i class="bi bi-arrow-up"></i></button>
-                    <button class="btn btn-outline-secondary btn-move-down" data-idx="${idx}" ${idx === instances.length - 1 ? 'disabled' : ''} title="Move Down"><i class="bi bi-arrow-down"></i></button>
-                    <button class="btn btn-outline-primary btn-edit-inst" data-idx="${idx}" title="Edit Content"><i class="bi bi-pencil"></i></button>
-                    <button class="btn btn-outline-danger btn-remove-inst" data-idx="${idx}" title="Remove"><i class="bi bi-x-lg"></i></button>
+                <div class="flex items-center gap-1">
+                    <button class="border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs disabled:opacity-40 btn-move-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up"><i class="bi bi-arrow-up"></i></button>
+                    <button class="border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs disabled:opacity-40 btn-move-down" data-idx="${idx}" ${idx === instances.length - 1 ? 'disabled' : ''} title="Move Down"><i class="bi bi-arrow-down"></i></button>
+                    <button class="border border-blue-300 bg-white hover:bg-blue-50 text-blue-600 px-2 py-1 rounded text-xs btn-edit-inst" data-idx="${idx}" title="Edit Content"><i class="bi bi-pencil"></i></button>
+                    <button class="border border-red-300 bg-white hover:bg-red-50 text-red-600 px-2 py-1 rounded text-xs btn-remove-inst" data-idx="${idx}" title="Remove"><i class="bi bi-x-lg"></i></button>
                 </div>
             </div>
         `).join('');
@@ -537,23 +571,22 @@ function initPageBuilder() {
         editableNodes.forEach((node, nodeIdx) => {
             if (node.tagName === 'IMG') {
                 container.innerHTML += `
-                    <div>
-                        <label class="form-label small fw-bold">Image #${nodeIdx + 1} (URL)</label>
-                        <input type="text" class="form-control form-control-sm inst-field" data-node-idx="${nodeIdx}" data-type="img" value="${node.getAttribute('src') || ''}">
+                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                        <label class="block text-xs font-bold text-blue-600 mb-1">Image #${nodeIdx + 1} (URL)</label>
+                        <input type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs inst-field" data-node-idx="${nodeIdx}" data-type="img" value="${node.getAttribute('src') || ''}">
                     </div>
                 `;
             } else if (node.innerText.trim().length > 0) {
                 container.innerHTML += `
-                    <div>
-                        <label class="form-label small fw-bold">Text (&lt;${node.tagName.toLowerCase()}&gt;)</label>
-                        <input type="text" class="form-control form-control-sm inst-field" data-node-idx="${nodeIdx}" data-type="text" value="${node.innerText.trim().replace(/"/g, '&quot;')}">
+                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Text (&lt;${node.tagName.toLowerCase()}&gt;)</label>
+                        <input type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs inst-field" data-node-idx="${nodeIdx}" data-type="text" value="${node.innerText.trim().replace(/"/g, '&quot;')}">
                     </div>
                 `;
             }
         });
 
-        const modal = new bootstrap.Modal(document.getElementById('instanceEditorModal'));
-        modal.show();
+        modal.classList.remove('hidden');
     }
 
     document.getElementById('btn-save-instance').addEventListener('click', () => {
@@ -578,7 +611,7 @@ function initPageBuilder() {
         inst.html = doc.body.innerHTML;
         Store.savePageInstances(instances);
         renderPage();
-        bootstrap.Modal.getInstance(document.getElementById('instanceEditorModal')).hide();
+        closeModal();
     });
 
     document.getElementById('btn-clear-page').addEventListener('click', () => {
@@ -600,14 +633,13 @@ function initPageBuilder() {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${title}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    ${combinedCss ? `<style>
 ${combinedCss}
-    </style>
+    </style>` : ''}
 </head>
 <body>
 ${combinedHtml}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>
 </body>
 </html>`;
 

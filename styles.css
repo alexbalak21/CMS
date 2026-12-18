@@ -4,7 +4,7 @@ body.cms-admin {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    background-color: #f1f3f5;
+    background-color: #f1f5f9;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -23,10 +23,10 @@ body.cms-admin {
 
 .bb-preview-pane {
     height: 50%;
-    background-color: #e9ecef;
+    background-color: #e2e8f0;
     display: flex;
     flex-direction: column;
-    border-bottom: 2px solid #ced4da;
+    border-bottom: 2px solid #cbd5e1;
 }
 
 .preview-viewport-wrapper {
@@ -41,9 +41,9 @@ body.cms-admin {
     background: #ffffff;
     width: 100%;
     min-height: 100%;
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
     transition: width 0.3s ease;
-    border-radius: 4px;
+    border-radius: 6px;
     overflow-x: hidden;
 }
 
@@ -65,16 +65,16 @@ body.cms-admin {
 
 .visual-dropzone {
     min-height: 220px;
-    border: 2px dashed #adb5bd;
-    border-radius: 6px;
-    background-color: #f8f9fa;
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    background-color: #f8fafc;
     padding: 1rem;
     overflow-y: auto;
 }
 
 .visual-dropzone.drag-over {
-    border-color: #0d6efd;
-    background-color: #e7f1ff;
+    border-color: #2563eb;
+    background-color: #eff6ff;
 }
 
 .cms-editable-el {
@@ -85,20 +85,23 @@ body.cms-admin {
 }
 
 .cms-editable-el:hover {
-    outline: 1px dashed #6c757d;
+    outline: 1px dashed #64748b;
 }
 
 .cms-editable-el.selected-el {
-    outline: 2px solid #0d6efd !important;
+    outline: 2px solid #2563eb !important;
 }
 
 .code-textarea {
     font-family: "Fira Code", "Courier New", monospace;
     font-size: 0.85rem;
-    background-color: #212529;
-    color: #f8f9fa;
+    background-color: #0f172a;
+    color: #f8fafc;
     resize: none;
     height: 100%;
+    width: 100%;
+    padding: 0.75rem;
+    outline: none;
 }
 
 /* =========================================
@@ -112,7 +115,7 @@ body.cms-admin {
     width: 45%;
     min-width: 380px;
     background: #ffffff;
-    border-right: 2px solid #ced4da;
+    border-right: 2px solid #cbd5e1;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
@@ -120,14 +123,14 @@ body.cms-admin {
 
 .pb-right-panel {
     width: 55%;
-    background: #e9ecef;
+    background: #e2e8f0;
     display: flex;
     flex-direction: column;
 }
 
 .page-stack-item {
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 0.75rem;
     margin-bottom: 0.5rem;
@@ -146,6 +149,6 @@ body.cms-admin {
     background: #ffffff;
     margin: 1rem;
     border-radius: 6px;
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     overflow-y: auto;
 }
